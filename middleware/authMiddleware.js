@@ -5,7 +5,7 @@ export function ensureAuthenticated(req, res, next) {
   }
 
   // If this is an AJAX or API request, respond with JSON
-  if (req.xhr || req.headers.accept.indexOf("json") > -1) {
+  if (req.xhr || (req.headers.accept || "").indexOf("json") > -1) {
     return res.status(401).json({ message: "Unauthorized" });
   }
 

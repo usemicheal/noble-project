@@ -17,7 +17,7 @@ if (process.env.NODE_ENV === "production") {
 const connectDB = async () => {
   try {
     await mongoose.connect(mongoURL);
-    console.log(`connected to database ${mongoURL}`);
+    console.log("✅ Connected to database");
   } catch (error) {
     console.error("connection failed", error);
     process.exit(1);
